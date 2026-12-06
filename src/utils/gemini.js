@@ -59,6 +59,12 @@ let reconnectAttempts = 0;
 const MAX_RECONNECT_ATTEMPTS = 3;
 const RECONNECT_DELAY = 2000;
 
+// Some API keys (e.g. free tier) are not allowed to use Google Search grounding on the
+// Live API: the server opens the socket, then closes it with 1011 "exceeded your current
+// quota". Once seen, keep the Live session running without the search tool.
+let liveSearchUnavailable = false;
+const SEARCH_REJECTED_PATTERN = /quota|billing|search|grounding|not supported|not enabled/i;
+
 function sendToRenderer(channel, data) {
     const windows = BrowserWindow.getAllWindows();
     if (windows.length > 0) {
@@ -650,7 +656,10 @@ async function initializeGeminiSession(apiKey, customPrompt = '', profile = 'int
     });
 
     // Get enabled tools first to determine Google Search status
-    const enabledTools = await getEnabledTools();
+    let enabledTools = await getEnabledTools();
+    if (liveSearchUnavailable) {
+        enabledTools = enabledTools.filter(tool => !tool.googleSearch);
+    }
     const googleSearchEnabled = enabledTools.some(tool => tool.googleSearch);
 
     const systemPrompt = getSystemPrompt(profile, customPrompt, googleSearchEnabled);
@@ -718,9 +727,11 @@ async function initializeGeminiSession(apiKey, customPrompt = '', profile = 'int
                     sendToRenderer('update-status', 'Error: ' + e.message);
                 },
                 onclose: function (e) {
-                    console.log('Session closed:', e.reason);
+                    const reason = (e && e.reason) || '';
+                    console.log('Session closed:', e?.code, reason);
                     logTransportEvent('gemini.live.closed', {
-                        reason: e.reason,
+                        code: e?.code,
+                        reason,
                     });
 
                     // Don't reconnect if user intentionally closed
@@ -731,12 +742,20 @@ async function initializeGeminiSession(apiKey, customPrompt = '', profile = 'int
                         return;
                     }
 
+                    // Key can't use Google Search on Live: drop the tool and reconnect right away.
+                    if (googleSearchEnabled && !liveSearchUnavailable && SEARCH_REJECTED_PATTERN.test(reason)) {
+                        console.warn('Live API rejected Google Search for this key; reconnecting without it. Reason:', reason);
+                        liveSearchUnavailable = true;
+                        reconnectAttempts = 0;
+                        sendToRenderer('update-status', 'Google Search not available for this key, reconnecting without it...');
+                    }
+
                     // Attempt reconnection
                     if (sessionParams && reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
                         attemptReconnect();
                     } else {
                         closeTransportLog();
-                        sendToRenderer('update-status', 'Session closed');
+                        sendToRenderer('update-status', reason ? `Session closed: ${reason}` : 'Session closed');
                     }
                 },
             },

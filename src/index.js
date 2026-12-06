@@ -20,6 +20,7 @@ let mainWindow = null;
 
 function createMainWindow() {
     mainWindow = createWindow(sendToRenderer, geminiSessionRef);
+    require('./utils/mainWindow').setMainWindow(mainWindow);
     return mainWindow;
 }
 

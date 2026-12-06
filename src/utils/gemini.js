@@ -1,11 +1,12 @@
 const { GoogleGenAI, Modality } = require('@google/genai');
-const { BrowserWindow, ipcMain } = require('electron');
+const { ipcMain } = require('electron');
 const { spawn } = require('child_process');
 const { saveDebugAudio } = require('../audioUtils');
 const { getSystemPrompt } = require('./prompts');
 const { getAvailableModel, incrementLimitCount, getApiKey, getGroqApiKey, incrementCharUsage, getConfig } = require('../storage');
 const { connectCloud, sendCloudAudio, sendCloudText, sendCloudImage, closeCloud, isCloudActive, setOnTurnComplete } = require('./cloud');
 const { startTransportLog, logTransportEvent, closeTransportLog } = require('./transportLogger');
+const { getMainWindow, sendToMainWindow } = require('./mainWindow');
 
 // Lazy-loaded to avoid circular dependency (localai.js imports from gemini.js)
 let _localai = null;
@@ -66,10 +67,7 @@ let liveSearchUnavailable = false;
 const SEARCH_REJECTED_PATTERN = /quota|billing|search|grounding|not supported|not enabled/i;
 
 function sendToRenderer(channel, data) {
-    const windows = BrowserWindow.getAllWindows();
-    if (windows.length > 0) {
-        windows[0].webContents.send(channel, data);
-    }
+    sendToMainWindow(channel, data);
 }
 
 // Build context message for session restoration
@@ -180,13 +178,13 @@ async function getEnabledTools() {
 
 async function getStoredSetting(key, defaultValue) {
     try {
-        const windows = BrowserWindow.getAllWindows();
-        if (windows.length > 0) {
+        const mainWin = getMainWindow();
+        if (mainWin) {
             // Wait a bit for the renderer to be ready
             await new Promise(resolve => setTimeout(resolve, 100));
 
             // Try to get setting from renderer process localStorage
-            const value = await windows[0].webContents.executeJavaScript(`
+            const value = await mainWin.webContents.executeJavaScript(`
                 (function() {
                     try {
                         if (typeof localStorage === 'undefined') {

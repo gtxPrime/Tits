@@ -243,6 +243,17 @@ SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
 2. Extract `AAG-setup.zip` and double-click **`Install AAG.cmd`**.
 3. Close Antigravity completely, then start it from the new **AAG** desktop shortcut.
 
+**How to use AAG**
+
+1. **Start Antigravity with the AAG shortcut** (or `AAG.cmd`), not the normal Antigravity shortcut. The bottom status bar shows an eye and the opacity, for example `👁 100%`. A ⚠ icon instead means Antigravity was not started through AAG: close it completely and reopen it with the AAG shortcut.
+2. **Open the controls:** click the `👁 100%` status-bar item for a quick menu, or open the **Window Control** panel in the Explorer sidebar (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd>).
+3. **Change the opacity:** drag the slider, click a preset (30 / 50 / 70 / 85 / 100), or press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>=</kbd> / <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>-</kbd>. The quick menu also has **Custom…** for any value from 10 to 100%.
+4. **Hide Antigravity from screen sharing:** tick **Hide from screen capture** or press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd>. The eye icon closes while protection is on. The window stays visible to you but shows as blank in Zoom, Meet, Teams, Discord and screen recorders.
+5. **Hide or show the whole window:** press <kbd>Ctrl</kbd> + <kbd>\\</kbd>, even when Antigravity isn't focused. If TITS is running too, one of them won't get the key: set another key in **Settings → `windowControl.hideShortcut`** (for example `Control+Alt+\`).
+6. **Give the AI agent your PDFs:** open a folder first, then click **+ Add PDF** in the panel (or run **Open PDF for Chat** from the Command Palette, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>). Every Antigravity chat in that workspace can now read the PDF and will name the section it used. Click a PDF in the list to read it topic by topic, and use **Remove…** (or **Remove PDF from Chat Context**) to take it out again.
+
+Everything is also in the Command Palette: type **Window Control** to see all commands. Your opacity and protection choices are remembered and re-applied each time you start through AAG.
+
 > **How it works:** extensions can't call Electron's `BrowserWindow` API, so the launcher starts the IDE with its main-process inspector on `127.0.0.1:9339` and the extension uses it to call `setOpacity()` / `setContentProtection()`.
 >
 > **Security note:** while the inspector port is open, any program on your PC can run code inside Antigravity. Use the normal Antigravity shortcut when you don't need these features.

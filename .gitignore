@@ -95,3 +95,8 @@ out/
 *.exe
 .specstory
 .specstory/
+
+# Local workspace files
+.agents/
+.pdf-context/
+*.user.js

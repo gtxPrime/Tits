@@ -34,6 +34,8 @@
     <span> &bull; </span>
     <a href="#-browser-companion-extension">Companion Extension</a>
     <span> &bull; </span>
+    <a href="#-antigravity-companion-aag">Antigravity (AAG)</a>
+    <span> &bull; </span>
     <a href="#-hotkeys">Hotkeys</a>
     <span> &bull; </span>
     <a href="#-tech-stack--architecture">Tech Stack</a>
@@ -52,6 +54,16 @@
   </h3>
 
 </div>
+
+---
+
+## <a id="-whats-new"></a><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="star" /><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="star" /> What's New in v1.1.0
+
+- **Document Reader:** open a PDF inside the main window and read it topic by topic, with search, quick-jump chips and tables that keep their shape.
+- **Ask AI chat threads:** type questions to Gemini with your saved API key; each thread remembers its earlier messages and is saved locally.
+- **Collapsible left menu:** hide the sidebar with <kbd>Ctrl</kbd> + <kbd>B</kbd> or the panel button for more room.
+- **Live session fixes:** answers now go to the main window instead of the pulse overlay, and sessions fall back to running without Google Search when the Live API rejects it.
+- **Antigravity companion (AAG):** a new add-on for the Antigravity IDE with window opacity, screen-capture protection, a hide/show hotkey and PDFs as agent context. See [below](#-antigravity-companion-aag).
 
 ---
 
@@ -183,11 +195,11 @@ SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
 
 ---
 
-## <a id="-browser-companion-extension"></a><img src="https://api.iconify.design/fa6-solid/puzzle-piece.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="Extension" /><img src="https://api.iconify.design/fa6-solid/puzzle-piece.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="Extension" /> Browser Companion Extension (v1.0.0)
+## <a id="-browser-companion-extension"></a><img src="https://api.iconify.design/fa6-solid/puzzle-piece.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="Extension" /><img src="https://api.iconify.design/fa6-solid/puzzle-piece.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="Extension" /> Browser Companion Extension (v1.0.1)
 
 > Manifest V3 companion extension for Chrome & Firefox: Universal paste unblocker, hostile listener shield, and natural human keystroke simulator.
 
-[![Extension Version](https://img.shields.io/badge/extension-v1.0.0-facc15?style=flat-square)](#)
+[![Extension Version](https://img.shields.io/badge/extension-v1.0.1-facc15?style=flat-square)](#)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-10b981?style=flat-square)](#)
 [![Chrome & Firefox](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox-4285F4?style=flat-square)](#)
 
@@ -197,6 +209,43 @@ SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
 - <img src="https://api.iconify.design/fa6-solid/eye-slash.svg?color=%23ffffff#gh-dark-mode-only" height="15" align="center" /><img src="https://api.iconify.design/fa6-solid/eye-slash.svg?color=%23121212#gh-light-mode-only" height="15" align="center" /> **Discreet Stealth UI:** Ultra-minimalist 260px popup with innocent terminal glyph (`>_`), zero DOM badges, and emergency halt (<kbd>Esc</kbd> / <kbd>Alt</kbd> + <kbd>X</kbd>).
 
 📖 **Read the full companion guide & installation instructions:** [extension/README.md](extension/README.md)
+
+---
+
+## <a id="-antigravity-companion-aag"></a><img src="https://api.iconify.design/fa6-solid/window-restore.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="window-restore" /><img src="https://api.iconify.design/fa6-solid/window-restore.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="window-restore" /> Antigravity Companion: AAG Launcher + Window Control Extension
+
+> Brings TITS-style stealth controls to the **Antigravity IDE**: window opacity, screen-capture protection, a global hide/show hotkey and a PDF reader whose documents become context for the Antigravity agent.
+
+[![AAG Version](https://img.shields.io/badge/window--control-v0.5.0-facc15?style=flat-square)](#)
+[![Antigravity IDE](https://img.shields.io/badge/Antigravity-IDE-4285F4?style=flat-square)](#)
+[![Windows](https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square)](#)
+
+**What's in `AAG-setup.zip`** (download it from [the latest release](https://github.com/gtxPrime/Tits/releases/latest)):
+
+| File                  | Purpose                                                                                             |
+| :-------------------- | :-------------------------------------------------------------------------------------------------- |
+| `Install AAG.cmd`     | One-time setup: installs the extension into Antigravity IDE and creates an **AAG** desktop shortcut |
+| `AAG.cmd`             | Launcher: starts Antigravity IDE with `--inspect=9339` (same as the shortcut)                       |
+| `window-control.vsix` | The **Window Control** extension                                                                    |
+| `README.txt`          | Short setup notes                                                                                   |
+
+**Features inside Antigravity**
+
+- **Opacity control:** status-bar eye icon (`👁 70%`) and a **Window Control** panel in the Explorer sidebar with an opacity slider. <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>=</kbd> / <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>-</kbd> step it up or down.
+- **Screen-capture protection:** hides the IDE window from screen shares and recordings. Toggle with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd>.
+- **Global hide/show:** <kbd>Ctrl</kbd> + <kbd>\\</kbd> by default (`windowControl.hideShortcut`). TITS uses the same key, so pick another one if you run both.
+- **PDFs as agent context:** **Open PDF for Chat** converts a PDF to Markdown in `.pdf-context/` and keeps an always-on rule at `.agents/rules/pdf-context.md` that points the Antigravity agent at every loaded PDF. **Open Document Reader** shows the same topic-by-topic reader as TITS.
+- **Settings survive restarts:** `windowControl.opacity`, `windowControl.contentProtection`, `windowControl.step` and `windowControl.inspectPort` are saved and re-applied on every launch.
+
+**Setup (Windows)**
+
+1. Install Antigravity IDE in its default location.
+2. Extract `AAG-setup.zip` and double-click **`Install AAG.cmd`**.
+3. Close Antigravity completely, then start it from the new **AAG** desktop shortcut.
+
+> **How it works:** extensions can't call Electron's `BrowserWindow` API, so the launcher starts the IDE with its main-process inspector on `127.0.0.1:9339` and the extension uses it to call `setOpacity()` / `setContentProtection()`.
+>
+> **Security note:** while the inspector port is open, any program on your PC can run code inside Antigravity. Use the normal Antigravity shortcut when you don't need these features.
 
 ---
 
@@ -298,6 +347,11 @@ cheating-daddy
 
 Download the latest pre-compiled installer or unpacked executable directly from [GitHub Releases](https://github.com/gtxPrime/Tits/releases/latest).
 
+Each release also carries:
+
+- **`Tits-browser-extension.zip`**: the Chrome / Firefox companion extension (see [below](#browser-extension-installation-and-usage)).
+- **`AAG-setup.zip`**: the Antigravity IDE launcher and Window Control extension (see [Antigravity Companion](#-antigravity-companion-aag)).
+
 ### Building from Source
 
 1. **Clone the repository**:
@@ -368,6 +422,9 @@ The companion extension in [`extension/`](extension/) runs independently or alon
 - [x] **Keyboard Hardware LED Indicator:** Pulse Caps Lock LED for option answers (1=A, 2=B, 3=C, 4=D) with zero screen footprint.
 - [x] **Bring Your Own Key (BYOK):** Zero subscription, client-side direct inference with Google Gemini and Groq.
 - [x] **Multi-Language Dictionaries:** Integrated translation system with English, Spanish, Chinese, and Hindi.
+- [x] **In-App PDF Document Reader:** Topic-by-topic reading with search, tables and Q&A cards.
+- [x] **Ask AI Chat Threads:** Text chat with Gemini using the saved key, with locally stored threads.
+- [x] **Antigravity IDE Companion (AAG):** Opacity, capture protection and PDF agent context inside Antigravity.
 - [ ] <img src="https://api.iconify.design/fa6-solid/shield-halved.svg?color=%23ffffff#gh-dark-mode-only" height="15" align="center" /><img src="https://api.iconify.design/fa6-solid/shield-halved.svg?color=%23121212#gh-light-mode-only" height="15" align="center" /> **Kernel-Level Input Guard [Coming Soon]:** Low-level driver-level hook suppression for environments running aggressive ring-0 proctoring engines.
 - [ ] **Local Offline Vision LLM:** Native ONNX / WebGPU acceleration for completely offline question solving without internet access.
 - [ ] **Hardware Bluetooth Earbud Morse Controller:** Haptic vibration cue receiver for silent answer transmission.

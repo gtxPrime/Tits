@@ -4,6 +4,47 @@ All notable changes to **TITS (Test Intelligence & Tutoring System)** will be do
 
 ---
 
+## [v1.1.0] - 2026-12-13
+
+### 📖 Document Reader, Ask AI Chat & Antigravity Companion
+
+**TITS v1.1.0** adds an in-app PDF reader, text chat threads with Gemini, a collapsible menu, fixes for live sessions, and a new companion add-on for the Antigravity IDE.
+
+---
+
+### ✨ Highlights & Features
+
+#### 📖 Document Reader (PDF, topic by topic)
+- Opens a PDF inside the main window from **Exam Solver → Load PDF** and rebuilds it as topics, sub-topics, tables and `Q:` / `A:` cards.
+- Sidebar of topics, quick-jump chips, full-text search with per-topic match counts (`Ctrl+F`), `←` / `→` between topics, adjustable text size, drag-and-drop or `Ctrl+O` to open.
+- Nothing from the PDF is written to disk. Formatting guide: `docs/PDF_READER_GUIDE.md`.
+
+#### 💬 Ask AI (text chat threads)
+- Type questions to Gemini with your saved API key, without starting a live session.
+- Each thread keeps its earlier messages as context and is saved locally (`chats/` in the config folder); threads can be reopened, continued or deleted.
+- Streaming Markdown replies with code highlighting, a stop button and sanitized rendering.
+
+#### 🧭 Collapsible Left Menu
+- Hide or show the sidebar with `Ctrl+B` / `Cmd+B` or the panel button next to the window controls.
+
+#### 🪟 Antigravity Companion: AAG Launcher + Window Control Extension (`AAG-setup.zip`)
+- **Window Control** extension (v0.5.0) for the Antigravity IDE: opacity slider and status-bar control (`Ctrl+Alt+=` / `Ctrl+Alt+-`), screen-capture protection (`Ctrl+Alt+H`) and a global hide/show hotkey (`Ctrl+\`, configurable).
+- **Open PDF for Chat** turns a PDF into Markdown in `.pdf-context/` and keeps `.agents/rules/pdf-context.md` up to date so the Antigravity agent uses it as context; includes the same Document Reader.
+- **`Install AAG.cmd`** installs the extension and creates an **AAG** desktop shortcut; **`AAG.cmd`** launches the IDE with `--inspect=9339` (local-only inspector port required by the extension).
+
+---
+
+### 🐛 Fixes
+- Live session responses are sent to the main window instead of the pulse overlay.
+- Live sessions fall back to running without Google Search when the Live API rejects the tool.
+
+### 🧩 Other
+- README: "What's New" section, Antigravity companion guide, release asset list and updated roadmap.
+- Added `scripts/debug_pdf_parser.js` to dump the structure the PDF parser produces.
+- Local workspace files (`.agents/`, `.pdf-context/`, `*.user.js`) are now git-ignored.
+
+---
+
 ## [v1.0.1] - 2026-10-27
 
 ### 🚀 Remote Peer Relay & Enhanced Human Typing Engine

@@ -131,7 +131,7 @@ export class TitsApp extends LitElement {
         .sidebar {
             width: var(--sidebar-width);
             min-width: var(--sidebar-width);
-            background: #12131b;
+            background: var(--bg-surface-solid, #12131b);
             border-right: 1px solid rgba(255, 255, 255, 0.06);
             display: flex;
             flex-direction: column;
@@ -171,7 +171,7 @@ export class TitsApp extends LitElement {
 
         .mode-switch-wrapper {
             display: flex;
-            background: #191a24;
+            background: var(--bg-elevated-solid, #191a24);
             border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 999px;
             padding: 3px;

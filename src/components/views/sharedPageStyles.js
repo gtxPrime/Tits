@@ -82,7 +82,7 @@ export const unifiedPageStyles = css`
     .surface {
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 16px;
-        background: rgba(18, 21, 30, 0.7);
+        background: color-mix(in srgb, var(--bg-surface-solid, rgb(18, 21, 30)) 70%, transparent);
         backdrop-filter: blur(14px);
         padding: 22px 26px;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
@@ -162,7 +162,7 @@ export const unifiedPageStyles = css`
     }
 
     .control {
-        background: #12151e;
+        background: var(--bg-surface-solid, #12151e);
         color: var(--text-primary);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 10px;
@@ -176,14 +176,14 @@ export const unifiedPageStyles = css`
 
     .control:hover:not(:focus) {
         border-color: rgba(250, 204, 21, 0.4);
-        background: #161a26;
+        background: var(--bg-elevated-solid, #161a26);
     }
 
     .control:focus {
         outline: none;
         border-color: var(--accent);
         box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
-        background: #171b28;
+        background: var(--bg-elevated-solid, #171b28);
     }
 
     select.control {

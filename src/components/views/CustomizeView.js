@@ -12,7 +12,7 @@ export class CustomizeView extends LitElement {
                 height: 100%;
                 overflow-y: auto;
                 overflow-x: hidden;
-                background: #0d0e13;
+                background: var(--bg-app-solid, #0d0e13);
                 color: #f3f4f6;
                 scrollbar-gutter: stable;
             }
@@ -42,7 +42,7 @@ export class CustomizeView extends LitElement {
             }
 
             .m3-surface {
-                background: #171821;
+                background: var(--bg-elevated-solid, #171821);
                 border: 1px solid rgba(255, 255, 255, 0.05);
                 border-radius: 22px;
                 padding: 24px 26px;
@@ -112,7 +112,7 @@ export class CustomizeView extends LitElement {
                 gap: 12px;
                 padding: 18px 20px;
                 border-radius: 18px;
-                background: #1d1e28;
+                background: var(--bg-elevated-solid, #1d1e28);
                 border: 1px solid rgba(255, 255, 255, 0.05);
                 transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             }
@@ -170,7 +170,7 @@ export class CustomizeView extends LitElement {
                 font-family: var(--font-mono);
                 font-size: 13px;
                 letter-spacing: 0.5px;
-                background: #14151c;
+                background: var(--bg-surface-solid, #14151c);
                 border: 1px solid rgba(255, 255, 255, 0.08);
                 border-radius: 12px;
                 padding: 10px 14px;
@@ -184,7 +184,7 @@ export class CustomizeView extends LitElement {
             }
 
             .icon-btn {
-                background: #14151c;
+                background: var(--bg-surface-solid, #14151c);
                 border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 12px;
                 padding: 10px 12px;
@@ -223,7 +223,7 @@ export class CustomizeView extends LitElement {
             }
 
             .action-btn-secondary {
-                background: #242531;
+                background: var(--bg-hover-solid, #242531);
                 color: #f3f4f6;
                 font-weight: 600;
                 font-size: 12px;
@@ -282,7 +282,7 @@ export class CustomizeView extends LitElement {
                 gap: 6px;
                 transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
                 border: 1px solid rgba(255, 255, 255, 0.06);
-                background: #1d1e28;
+                background: var(--bg-elevated-solid, #1d1e28);
             }
 
             .mode-card-btn.active-test {
@@ -322,14 +322,14 @@ export class CustomizeView extends LitElement {
                 padding: 14px 16px;
                 border: 1px solid rgba(255, 255, 255, 0.06);
                 border-radius: 16px;
-                background: #1d1e28;
+                background: var(--bg-elevated-solid, #1d1e28);
                 cursor: pointer;
                 transition: all 0.15s ease;
             }
 
             .toggle-row:hover {
                 border-color: rgba(250, 204, 21, 0.25);
-                background: #21222e;
+                background: var(--bg-hover-solid, #21222e);
             }
 
             .toggle-icon {
@@ -441,6 +441,91 @@ export class CustomizeView extends LitElement {
                 cursor: pointer;
             }
 
+            .bg-color-panel {
+                display: flex;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 14px;
+                padding: 14px 16px;
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+            .bg-color-top {
+                display: flex;
+                align-items: flex-end;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            .bg-swatch {
+                position: relative;
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                border: 2px solid rgba(255, 255, 255, 0.18);
+                cursor: pointer;
+                flex-shrink: 0;
+                overflow: hidden;
+            }
+
+            .bg-swatch input[type='color'] {
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                width: 100%;
+                height: 100%;
+                cursor: pointer;
+            }
+
+            .bg-hex-wrap {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                width: 110px;
+            }
+
+            .bg-hex-input {
+                font-family: var(--font-mono);
+                text-transform: lowercase;
+            }
+
+            .bg-hex-input.invalid {
+                border-color: #f14c4c !important;
+            }
+
+            .bg-presets {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                padding-bottom: 6px;
+            }
+
+            .bg-preset {
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                border: 2px solid rgba(255, 255, 255, 0.18);
+                cursor: pointer;
+                padding: 0;
+            }
+
+            .bg-preset.selected {
+                border-color: #facc15;
+                box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
+            }
+
+            .slider-input.bg-track {
+                height: 10px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+            }
+
+            .bg-hint {
+                font-size: 11px;
+                color: #fbbf24;
+            }
+
             .keybind-row {
                 display: flex;
                 align-items: center;
@@ -466,7 +551,7 @@ export class CustomizeView extends LitElement {
                 font-size: 12px;
                 font-weight: 600;
                 color: #facc15;
-                background: #14151c;
+                background: var(--bg-surface-solid, #14151c);
                 border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 10px;
                 padding: 6px 10px;
@@ -514,7 +599,7 @@ export class CustomizeView extends LitElement {
 
             /* Model Usage and Comparison Styles */
             .model-usage-card {
-                background: #14151e;
+                background: var(--bg-surface-solid, #14151e);
                 border: 1px solid rgba(250, 204, 21, 0.2);
                 border-radius: 18px;
                 padding: 18px 20px;
@@ -561,7 +646,7 @@ export class CustomizeView extends LitElement {
             }
 
             .stat-box {
-                background: #1b1c26;
+                background: var(--bg-elevated-solid, #1b1c26);
                 border: 1px solid rgba(255, 255, 255, 0.05);
                 border-radius: 12px;
                 padding: 10px 14px;
@@ -686,7 +771,7 @@ export class CustomizeView extends LitElement {
             .matrix-wrap {
                 margin-top: 8px;
                 overflow-x: auto;
-                background: #171822;
+                background: var(--bg-elevated-solid, #171822);
                 border-radius: 14px;
                 border: 1px solid rgba(255, 255, 255, 0.06);
                 padding: 8px;
@@ -719,7 +804,7 @@ export class CustomizeView extends LitElement {
             }
 
             .matrix-select-btn {
-                background: #252636;
+                background: var(--bg-hover-solid, #252636);
                 color: #f3f4f6;
                 border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 6px;
@@ -759,6 +844,11 @@ export class CustomizeView extends LitElement {
         keybinds: { type: Object },
         googleSearchEnabled: { type: Boolean },
         backgroundTransparency: { type: Number },
+        customBackgroundColor: { type: String },
+        bgHue: { type: Number },
+        bgSaturation: { type: Number },
+        bgDarkness: { type: Number },
+        bgHexDraft: { type: String },
         fontSize: { type: Number },
         theme: { type: String },
         cursorCropWidth: { type: Number },
@@ -834,6 +924,11 @@ export class CustomizeView extends LitElement {
         this.clearStatusMessage = '';
         this.clearStatusType = '';
         this.backgroundTransparency = 0.8;
+        this.customBackgroundColor = '';
+        this.bgHue = 230;
+        this.bgSaturation = 24;
+        this.bgDarkness = 96;
+        this.bgHexDraft = '';
         this.fontSize = 20;
         this.audioMode = 'speaker_only';
         this.customPrompt = '';
@@ -935,6 +1030,8 @@ export class CustomizeView extends LitElement {
 
             this.googleSearchEnabled = prefs.googleSearchEnabled ?? true;
             this.backgroundTransparency = prefs.backgroundTransparency ?? 0.8;
+            this.customBackgroundColor = this.normalizeHex(prefs.customBackgroundColor);
+            if (this.customBackgroundColor) this.syncHslFromHex(this.customBackgroundColor);
             this.fontSize = prefs.fontSize ?? 20;
             this.audioMode = prefs.audioMode ?? 'speaker_only';
             this.customPrompt = prefs.customPrompt ?? '';
@@ -1066,9 +1163,227 @@ export class CustomizeView extends LitElement {
         if (tits.theme && tits.theme.get) {
             const colors = tits.theme.get(this.theme);
             if (colors) {
-                tits.theme.applyBackgrounds(colors.background, this.backgroundTransparency);
+                tits.theme.applyBackgrounds(this.customBackgroundColor || colors.background, this.backgroundTransparency);
             }
         }
+    }
+
+    // ---------- Custom window background color ----------
+
+    normalizeHex(value) {
+        if (typeof value !== 'string') return '';
+        let hex = value.trim().replace(/^#/, '');
+        if (/^[0-9a-f]{3}$/i.test(hex))
+            hex = hex
+                .split('')
+                .map(c => c + c)
+                .join('');
+        return /^[0-9a-f]{6}$/i.test(hex) ? `#${hex.toLowerCase()}` : '';
+    }
+
+    hexToHsl(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        const r = ((n >> 16) & 255) / 255;
+        const g = ((n >> 8) & 255) / 255;
+        const b = (n & 255) / 255;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const l = (max + min) / 2;
+        let h = 0;
+        let sat = 0;
+        if (max !== min) {
+            const d = max - min;
+            sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+            else if (max === g) h = (b - r) / d + 2;
+            else h = (r - g) / d + 4;
+            h *= 60;
+        }
+        return { h: Math.round(h), s: Math.round(sat * 100), l: Math.round(l * 100) };
+    }
+
+    hslToHex(h, sat, l) {
+        sat /= 100;
+        l /= 100;
+        const k = n => (n + h / 30) % 12;
+        const a = sat * Math.min(l, 1 - l);
+        const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        const toHex = x =>
+            Math.round(x * 255)
+                .toString(16)
+                .padStart(2, '0');
+        return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
+    }
+
+    syncHslFromHex(hex) {
+        const { h, s, l } = this.hexToHsl(hex);
+        // Keep the hue/saturation sliders where they are when the color is grey/black (hue is undefined there)
+        if (s > 0) this.bgHue = h;
+        if (l > 0 && l < 100) this.bgSaturation = s;
+        this.bgDarkness = 100 - l;
+        this.bgHexDraft = hex;
+    }
+
+    async applyCustomBackground(hex) {
+        this.customBackgroundColor = hex;
+        this.bgHexDraft = hex;
+        if (tits.theme && tits.theme.setCustomBackground) {
+            tits.theme.setCustomBackground(hex, this.backgroundTransparency);
+        } else {
+            this.updateBackgroundAppearance();
+        }
+        this.requestUpdate();
+        clearTimeout(this._bgSaveTimer);
+        this._bgSaveTimer = setTimeout(() => {
+            tits.storage.updatePreference('customBackgroundColor', this.customBackgroundColor);
+        }, 200);
+    }
+
+    async toggleCustomBackground() {
+        if (this.customBackgroundColor) {
+            await this.applyCustomBackground('');
+            return;
+        }
+        const base = this.normalizeHex(tits.theme?.get?.(this.theme)?.background) || '#08090d';
+        this.syncHslFromHex(base);
+        await this.applyCustomBackground(base);
+    }
+
+    handleBgHslInput(key, e) {
+        this[key] = parseInt(e.target.value, 10);
+        this.applyCustomBackground(this.hslToHex(this.bgHue, this.bgSaturation, 100 - this.bgDarkness));
+    }
+
+    handleBgHexInput(e) {
+        this.bgHexDraft = e.target.value;
+        const hex = this.normalizeHex(e.target.value);
+        if (hex) {
+            this.syncHslFromHex(hex);
+            this.applyCustomBackground(hex);
+        }
+    }
+
+    handleBgHexBlur() {
+        // Throw away an invalid/incomplete draft
+        this.bgHexDraft = this.customBackgroundColor;
+        this.requestUpdate();
+    }
+
+    handleBgPickerInput(e) {
+        const hex = this.normalizeHex(e.target.value);
+        if (!hex) return;
+        this.syncHslFromHex(hex);
+        this.applyCustomBackground(hex);
+    }
+
+    renderCustomBackgroundControls() {
+        const on = !!this.customBackgroundColor;
+        const h = this.bgHue;
+        const sat = this.bgSaturation;
+        const l = 100 - this.bgDarkness;
+        const presets = ['#08090d', '#0b1d33', '#0f2a1f', '#2a0f1c', '#1f1033', '#2b2410', '#14181f', '#1e1e1e'];
+        return html`
+            <div class="toggle-row" @click=${this.toggleCustomBackground}>
+                <span class="toggle-label">Custom Window Color</span>
+                <div class="m3-switch ${on ? 'active' : ''}"></div>
+            </div>
+            ${
+                on
+                    ? html`
+                          <div class="bg-color-panel">
+                              <div class="bg-color-top">
+                                  <label class="bg-swatch" style="background:${this.customBackgroundColor}" title="Open system color picker">
+                                      <input type="color" .value=${this.customBackgroundColor} @input=${this.handleBgPickerInput} />
+                                  </label>
+                                  <div class="bg-hex-wrap">
+                                      <label class="form-label">Hex</label>
+                                      <input
+                                          class="control bg-hex-input ${this.normalizeHex(this.bgHexDraft) ? '' : 'invalid'}"
+                                          type="text"
+                                          maxlength="7"
+                                          spellcheck="false"
+                                          .value=${this.bgHexDraft}
+                                          @input=${this.handleBgHexInput}
+                                          @blur=${this.handleBgHexBlur}
+                                      />
+                                  </div>
+                                  <div class="bg-presets">
+                                      ${presets.map(
+                                          c =>
+                                              html`<button
+                                                  class="bg-preset ${c === this.customBackgroundColor ? 'selected' : ''}"
+                                                  style="background:${c}"
+                                                  title=${c}
+                                                  @click=${() => {
+                                                      this.syncHslFromHex(c);
+                                                      this.applyCustomBackground(c);
+                                                  }}
+                                              ></button>`
+                                      )}
+                                  </div>
+                              </div>
+                              <div class="slider-wrap">
+                                  <div class="slider-header">
+                                      <label class="form-label">Hue</label>
+                                      <span class="slider-value">${h}°</span>
+                                  </div>
+                                  <input
+                                      class="slider-input bg-track"
+                                      type="range"
+                                      min="0"
+                                      max="360"
+                                      step="1"
+                                      style="background:linear-gradient(to right, ${[0, 60, 120, 180, 240, 300, 360]
+                                          .map(x => `hsl(${x}, 100%, 50%)`)
+                                          .join(', ')})"
+                                      .value=${String(h)}
+                                      @input=${e => this.handleBgHslInput('bgHue', e)}
+                                  />
+                              </div>
+                              <div class="slider-wrap">
+                                  <div class="slider-header">
+                                      <label class="form-label">Saturation</label>
+                                      <span class="slider-value">${sat}%</span>
+                                  </div>
+                                  <input
+                                      class="slider-input bg-track"
+                                      type="range"
+                                      min="0"
+                                      max="100"
+                                      step="1"
+                                      style="background:linear-gradient(to right, hsl(${h}, 0%, ${Math.max(l, 25)}%), hsl(${h}, 100%, ${Math.max(l, 25)}%))"
+                                      .value=${String(sat)}
+                                      @input=${e => this.handleBgHslInput('bgSaturation', e)}
+                                  />
+                              </div>
+                              <div class="slider-wrap">
+                                  <div class="slider-header">
+                                      <label class="form-label">Darkness</label>
+                                      <span class="slider-value">${this.bgDarkness}%</span>
+                                  </div>
+                                  <input
+                                      class="slider-input bg-track"
+                                      type="range"
+                                      min="0"
+                                      max="100"
+                                      step="1"
+                                      style="background:linear-gradient(to right, #ffffff, hsl(${h}, ${sat}%, 50%), #000000)"
+                                      .value=${String(this.bgDarkness)}
+                                      @input=${e => this.handleBgHslInput('bgDarkness', e)}
+                                  />
+                              </div>
+                              ${
+                                  l > 60
+                                      ? html`<div class="bg-hint">
+                                            Light colors can make the theme's text hard to read — pick the Light theme or raise Darkness.
+                                        </div>`
+                                      : ''
+                              }
+                          </div>
+                      `
+                    : ''
+            }
+        `;
     }
 
     async handleFontSizeChange(e) {
@@ -1164,6 +1479,7 @@ export class CustomizeView extends LitElement {
                 audioMode: 'speaker_only',
                 fontSize: 20,
                 backgroundTransparency: 0.8,
+                customBackgroundColor: '',
                 googleSearchEnabled: false,
                 theme: 'dark',
                 appMode: 'test',
@@ -1195,6 +1511,8 @@ export class CustomizeView extends LitElement {
             this.audioMode = defaults.audioMode;
             this.fontSize = defaults.fontSize;
             this.backgroundTransparency = defaults.backgroundTransparency;
+            this.customBackgroundColor = '';
+            if (tits.theme) tits.theme.customBackground = '';
             this.googleSearchEnabled = defaults.googleSearchEnabled;
             this.theme = defaults.theme;
             this.appMode = defaults.appMode;
@@ -2260,6 +2578,7 @@ export class CustomizeView extends LitElement {
                             ${this.getThemes().map(theme => html`<option value=${theme.value}>${theme.name}</option>`)}
                         </select>
                     </div>
+                    ${this.renderCustomBackgroundControls()}
                     <div class="form-group slider-wrap">
                         <div class="slider-header">
                             <label class="form-label">Window Transparency (Opacity)</label>

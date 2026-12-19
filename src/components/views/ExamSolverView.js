@@ -34,7 +34,7 @@ export class ExamSolverView extends LitElement {
             height: 100%;
             overflow-y: auto;
             overflow-x: hidden;
-            background: #0d0e13;
+            background: var(--bg-app-solid, #0d0e13);
             color: #f3f4f6;
             scrollbar-gutter: stable;
         }
@@ -70,7 +70,7 @@ export class ExamSolverView extends LitElement {
             align-items: center;
             justify-content: space-between;
             padding: 24px 28px;
-            background: #161722;
+            background: var(--bg-elevated-solid, #161722);
             border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 24px;
             position: relative;
@@ -180,7 +180,7 @@ export class ExamSolverView extends LitElement {
         .kbd-inline {
             padding: 2px 7px;
             border-radius: 6px;
-            background: #22232d;
+            background: var(--bg-hover-solid, #22232d);
             border: 1px solid rgba(255, 255, 255, 0.08);
             font-family: var(--font-mono, monospace);
             font-size: 11px;
@@ -212,7 +212,7 @@ export class ExamSolverView extends LitElement {
             align-items: flex-start;
             gap: 12px;
             padding: 16px 18px;
-            background: #161722;
+            background: var(--bg-elevated-solid, #161722);
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 20px;
             cursor: pointer;
@@ -220,14 +220,14 @@ export class ExamSolverView extends LitElement {
         }
 
         .channel-card:hover {
-            background: #1c1d2a;
+            background: var(--bg-elevated-solid, #1c1d2a);
             border-color: rgba(250, 204, 21, 0.22);
             transform: translateY(-2px);
         }
 
         .channel-card.active {
             border-color: rgba(250, 204, 21, 0.28);
-            background: #191b26;
+            background: var(--bg-elevated-solid, #191b26);
         }
 
         .channel-icon {
@@ -266,7 +266,7 @@ export class ExamSolverView extends LitElement {
             width: 44px;
             height: 24px;
             border-radius: 999px;
-            background: #232430;
+            background: var(--bg-hover-solid, #232430);
             border: 2px solid #494a5a;
             position: relative;
             cursor: pointer;
@@ -301,7 +301,7 @@ export class ExamSolverView extends LitElement {
         .m3-result-card {
             display: flex;
             flex-direction: column;
-            background: #171821;
+            background: var(--bg-elevated-solid, #171821);
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 24px;
             overflow: hidden;
@@ -338,7 +338,7 @@ export class ExamSolverView extends LitElement {
         }
 
         .m3-letter-badge.none {
-            background: #242531;
+            background: var(--bg-hover-solid, #242531);
             font-size: 12px;
             font-weight: 700;
             color: #9ca3af;
@@ -371,7 +371,7 @@ export class ExamSolverView extends LitElement {
             gap: 6px;
             padding: 8px 16px;
             border-radius: 999px;
-            background: #242531;
+            background: var(--bg-hover-solid, #242531);
             border: 1px solid rgba(255, 255, 255, 0.08);
             color: #f3f4f6;
             font-size: 12px;
@@ -420,7 +420,7 @@ export class ExamSolverView extends LitElement {
 
         .explanation-container {
             padding: 16px 20px;
-            background: #1c1d27;
+            background: var(--bg-elevated-solid, #1c1d27);
             border-radius: 18px;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -484,7 +484,7 @@ export class ExamSolverView extends LitElement {
             align-items: center;
             justify-content: space-between;
             padding: 14px 20px;
-            background: #171821;
+            background: var(--bg-elevated-solid, #171821);
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 18px;
             font-size: 12px;
@@ -527,7 +527,7 @@ export class ExamSolverView extends LitElement {
         }
 
         .action-btn-secondary {
-            background: #242531;
+            background: var(--bg-hover-solid, #242531);
             color: #f3f4f6;
             font-weight: 600;
             font-size: 12px;

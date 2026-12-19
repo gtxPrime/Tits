@@ -929,6 +929,29 @@ const theme = {
 
     current: 'dark',
 
+    // User-chosen window background ('#rrggbb'), or '' to use the theme's own background.
+    customBackground: '',
+
+    normalizeHex(value) {
+        if (typeof value !== 'string') return '';
+        let hex = value.trim().replace(/^#/, '');
+        if (/^[0-9a-f]{3}$/i.test(hex))
+            hex = hex
+                .split('')
+                .map(c => c + c)
+                .join('');
+        return /^[0-9a-f]{6}$/i.test(hex) ? `#${hex.toLowerCase()}` : '';
+    },
+
+    getBackground(themeName) {
+        return this.customBackground || this.get(themeName || this.current).background;
+    },
+
+    setCustomBackground(hex, alpha = 0.8) {
+        this.customBackground = this.normalizeHex(hex);
+        this.applyBackgrounds(this.getBackground(), alpha);
+    },
+
     get(name) {
         return this.themes[name] || this.themes.dark;
     },
@@ -1002,6 +1025,20 @@ const theme = {
         root.style.setProperty('--bg-elevated', bgElevated);
         root.style.setProperty('--bg-hover', bgHover);
 
+        // Opaque variants for structural surfaces (sidebar, cards, inputs). Many components
+        // hard-code light text, so light *themes* keep the stock dark surfaces (the CSS
+        // fallbacks); a custom color is always honoured.
+        const solidVars = {
+            '--bg-app-solid': baseRgb,
+            '--bg-surface-solid': secondary,
+            '--bg-elevated-solid': tertiary,
+            '--bg-hover-solid': hover,
+        };
+        for (const [name, c] of Object.entries(solidVars)) {
+            if (isLight && !this.customBackground) root.style.removeProperty(name);
+            else root.style.setProperty(name, `rgb(${c.r}, ${c.g}, ${c.b})`);
+        }
+
         // Legacy aliases
         root.style.setProperty('--header-background', bgBase);
         root.style.setProperty('--main-content-background', bgBase);
@@ -1051,8 +1088,8 @@ const theme = {
         root.style.setProperty('--error-color', '#f14c4c');
         root.style.setProperty('--success-color', '#4caf50');
 
-        // Also apply background colors from theme
-        this.applyBackgrounds(colors.background, alpha);
+        // Also apply background colors (custom override wins over the theme's)
+        this.applyBackgrounds(this.customBackground || colors.background, alpha);
     },
 
     async load() {
@@ -1060,6 +1097,7 @@ const theme = {
             const prefs = await storage.getPreferences();
             const themeName = prefs.theme || 'dark';
             const alpha = prefs.backgroundTransparency ?? 0.8;
+            this.customBackground = this.normalizeHex(prefs.customBackgroundColor);
             this.apply(themeName, alpha);
             try {
                 if (ipcRenderer) {
@@ -1075,7 +1113,8 @@ const theme = {
 
     async save(themeName) {
         await storage.updatePreference('theme', themeName);
-        this.apply(themeName);
+        const prefs = await storage.getPreferences().catch(() => ({}));
+        this.apply(themeName, prefs.backgroundTransparency ?? 0.8);
     },
 };
 

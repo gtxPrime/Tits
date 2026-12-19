@@ -4,6 +4,30 @@ All notable changes to **TITS (Test Intelligence & Tutoring System)** will be do
 
 ---
 
+## [v1.2.0] - 2026-12-19
+
+### 🎨 Custom Window Color
+
+**TITS v1.2.0** lets you change the app's background from black to any color you like, and makes themes recolor the whole window.
+
+---
+
+### ✨ Highlights & Features
+
+#### 🎨 Custom Window Color
+- New **Custom Window Color** switch in **Settings → Appearance & UI Tuning**.
+- Set the color with **Hue**, **Saturation** and **Darkness** sliders (each track previews the colors it will give), a **hex code** box (`#rrggbb` or `#rgb`, invalid input is ignored and shown in red), the system color picker behind the swatch, or 8 dark presets.
+- The sidebar, cards, inputs and hover states are shaded automatically from the one color you pick.
+- Applies live, is saved as `customBackgroundColor` in the local preferences, stays when you switch themes and survives restarts. Turning it off (or **Restore defaults**) goes back to the theme's background.
+- A warning appears for very light colors, since most text in the app is white.
+
+---
+
+### 🐛 Fixes
+- Themes now recolor the sidebar, cards and inputs. They used fixed colors before, so only a thin edge of the window changed when you picked a theme. The Light theme keeps its previous look.
+
+---
+
 ## [v1.1.0] - 2026-12-13
 
 ### 📖 Document Reader, Ask AI Chat & Antigravity Companion

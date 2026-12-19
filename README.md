@@ -57,13 +57,21 @@
 
 ---
 
-## <a id="-whats-new"></a><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="star" /><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="star" /> What's New in v1.1.0
+## <a id="-whats-new"></a><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="star" /><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="star" /> What's New in v1.2.0
+
+- **Custom window color:** pick any background color for the app in **Settings → Appearance & UI Tuning** with Hue, Saturation and Darkness sliders, a hex code box, the system color picker or one of 8 dark presets. It applies live and is saved.
+- **Themes now recolor the whole window:** the sidebar, cards and inputs follow the selected theme instead of staying fixed grey.
+
+<details>
+<summary>Earlier in v1.1.0</summary>
 
 - **Document Reader:** open a PDF inside the main window and read it topic by topic, with search, quick-jump chips and tables that keep their shape.
 - **Ask AI chat threads:** type questions to Gemini with your saved API key; each thread remembers its earlier messages and is saved locally.
 - **Collapsible left menu:** hide the sidebar with <kbd>Ctrl</kbd> + <kbd>B</kbd> or the panel button for more room.
 - **Live session fixes:** answers now go to the main window instead of the pulse overlay, and sessions fall back to running without Google Search when the Live API rejects it.
 - **Antigravity companion (AAG):** a new add-on for the Antigravity IDE with window opacity, screen-capture protection, a hide/show hotkey and PDFs as agent context. See [below](#-antigravity-companion-aag).
+
+</details>
 
 ---
 
@@ -152,6 +160,17 @@ SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
 
 - <img src="https://api.iconify.design/fa6-solid/keyboard.svg?color=%23ffffff#gh-dark-mode-only" height="15" align="center" /><img src="https://api.iconify.design/fa6-solid/keyboard.svg?color=%23121212#gh-light-mode-only" height="15" align="center" /> **Global Remappable Hotkeys:** Press `Ctrl + Alt + Q` (or `Alt + Cmd + Q` on macOS) from any active browser or exam window.
 - <img src="https://api.iconify.design/fa6-solid/computer-mouse.svg?color=%23ffffff#gh-dark-mode-only" height="15" align="center" /><img src="https://api.iconify.design/fa6-solid/computer-mouse.svg?color=%23121212#gh-light-mode-only" height="15" align="center" /> **Strict Combination Key Filtering:** TITS strictly triggers only on designated multi-key combinations, preventing regular clicks, drags, or single modifier presses from causing unwanted executions.
+
+---
+
+### <img src="https://api.iconify.design/fa6-solid/palette.svg?color=%23ffffff#gh-dark-mode-only" height="18" align="center" alt="Appearance" /><img src="https://api.iconify.design/fa6-solid/palette.svg?color=%23121212#gh-light-mode-only" height="18" align="center" alt="Appearance" /> Themes & Custom Window Color
+
+> Make the window any color you like, without touching code.
+
+- **Themes:** Dark, Light, Midnight Blue, Sepia, Catppuccin Mocha, Gruvbox Dark, Rosé Pine, Solarized Dark and Tokyo Night.
+- **Custom Window Color:** in **Settings → Appearance & UI Tuning**, turn on _Custom Window Color_ and set the color with **Hue**, **Saturation** and **Darkness** sliders, type a **hex code** (`#1e1e2e` or `#123`), click the swatch for the system color picker, or pick a preset. Sidebar, cards and inputs are shaded from that one color automatically.
+- **Live and saved:** changes show instantly, stay when you switch themes, and are stored as `customBackgroundColor` in your local preferences. Turn the switch off to go back to the theme's own background.
+- **Tip:** very light colors make the white text hard to read; the panel warns you when you pick one.
 
 ---
 
@@ -436,6 +455,7 @@ The companion extension in [`extension/`](extension/) runs independently or alon
 - [x] **In-App PDF Document Reader:** Topic-by-topic reading with search, tables and Q&A cards.
 - [x] **Ask AI Chat Threads:** Text chat with Gemini using the saved key, with locally stored threads.
 - [x] **Antigravity IDE Companion (AAG):** Opacity, capture protection and PDF agent context inside Antigravity.
+- [x] **Custom Window Color:** Hue / saturation / darkness sliders and hex input for the app background.
 - [ ] <img src="https://api.iconify.design/fa6-solid/shield-halved.svg?color=%23ffffff#gh-dark-mode-only" height="15" align="center" /><img src="https://api.iconify.design/fa6-solid/shield-halved.svg?color=%23121212#gh-light-mode-only" height="15" align="center" /> **Kernel-Level Input Guard [Coming Soon]:** Low-level driver-level hook suppression for environments running aggressive ring-0 proctoring engines.
 - [ ] **Local Offline Vision LLM:** Native ONNX / WebGPU acceleration for completely offline question solving without internet access.
 - [ ] **Hardware Bluetooth Earbud Morse Controller:** Haptic vibration cue receiver for silent answer transmission.

@@ -35,7 +35,7 @@ export class ExamSolverView extends LitElement {
             overflow-y: auto;
             overflow-x: hidden;
             background: var(--bg-app-solid, #0d0e13);
-            color: #f3f4f6;
+            color: var(--fg-primary, #f3f4f6);
             scrollbar-gutter: stable;
         }
 
@@ -106,7 +106,7 @@ export class ExamSolverView extends LitElement {
             border: 1px solid rgba(250, 204, 21, 0.28);
             font-size: 11px;
             font-weight: 700;
-            color: #fde047;
+            color: var(--fg-accent, #fde047);
             width: fit-content;
             letter-spacing: 0.4px;
         }
@@ -122,13 +122,13 @@ export class ExamSolverView extends LitElement {
         .hero-title {
             font-size: 21px;
             font-weight: 800;
-            color: #ffffff;
+            color: var(--fg-primary, #ffffff);
             letter-spacing: -0.02em;
         }
 
         .hero-desc {
             font-size: 12px;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
             line-height: 1.5;
             max-width: 520px;
         }
@@ -185,14 +185,14 @@ export class ExamSolverView extends LitElement {
             font-family: var(--font-mono, monospace);
             font-size: 11px;
             font-weight: 600;
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
         }
 
         /* ── M3 Section ── */
         .section-header {
             font-size: 12px;
             font-weight: 700;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
             text-transform: uppercase;
             letter-spacing: 0.8px;
             margin-bottom: 2px;
@@ -238,7 +238,7 @@ export class ExamSolverView extends LitElement {
             height: 38px;
             border-radius: 12px;
             background: rgba(250, 204, 21, 0.1);
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
             flex-shrink: 0;
         }
 
@@ -252,12 +252,12 @@ export class ExamSolverView extends LitElement {
         .channel-name {
             font-size: 13px;
             font-weight: 700;
-            color: #f9fafb;
+            color: var(--fg-primary, #f9fafb);
         }
 
         .channel-desc {
             font-size: 11px;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
             line-height: 1.35;
         }
 
@@ -341,7 +341,7 @@ export class ExamSolverView extends LitElement {
             background: var(--bg-hover-solid, #242531);
             font-size: 12px;
             font-weight: 700;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
             box-shadow: none;
             width: auto;
             padding: 0 16px;
@@ -356,13 +356,13 @@ export class ExamSolverView extends LitElement {
         .result-type-tag {
             font-size: 12px;
             font-weight: 700;
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
             letter-spacing: 0.4px;
         }
 
         .result-timestamp {
             font-size: 11px;
-            color: #6b7280;
+            color: var(--fg-muted, #6b7280);
         }
 
         .btn-tonal {
@@ -373,7 +373,7 @@ export class ExamSolverView extends LitElement {
             border-radius: 999px;
             background: var(--bg-hover-solid, #242531);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #f3f4f6;
+            color: var(--fg-primary, #f3f4f6);
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -382,7 +382,7 @@ export class ExamSolverView extends LitElement {
 
         .btn-tonal:hover {
             background: rgba(250, 204, 21, 0.15);
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
             border-color: rgba(250, 204, 21, 0.3);
         }
 
@@ -403,7 +403,7 @@ export class ExamSolverView extends LitElement {
         .answer-label {
             font-size: 11px;
             font-weight: 700;
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
             text-transform: uppercase;
             letter-spacing: 0.6px;
             margin-bottom: 6px;
@@ -412,7 +412,7 @@ export class ExamSolverView extends LitElement {
         .answer-text {
             font-size: 16px;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--fg-primary, #ffffff);
             line-height: 1.5;
             user-select: text;
             cursor: text;
@@ -428,7 +428,7 @@ export class ExamSolverView extends LitElement {
         .explanation-label {
             font-size: 11px;
             font-weight: 700;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
             margin-bottom: 6px;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -436,7 +436,7 @@ export class ExamSolverView extends LitElement {
 
         .explanation-text {
             font-size: 13px;
-            color: #d1d5db;
+            color: var(--fg-secondary, #d1d5db);
             line-height: 1.6;
             user-select: text;
             cursor: text;
@@ -462,18 +462,18 @@ export class ExamSolverView extends LitElement {
             border-radius: 50%;
             background: rgba(250, 204, 21, 0.04);
             border: 1px dashed rgba(250, 204, 21, 0.3);
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
         }
 
         .empty-state-title {
             font-size: 15px;
             font-weight: 700;
-            color: #e5e7eb;
+            color: var(--fg-primary, #e5e7eb);
         }
 
         .empty-state-desc {
             font-size: 12px;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
             max-width: 420px;
             line-height: 1.5;
         }
@@ -488,12 +488,12 @@ export class ExamSolverView extends LitElement {
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 18px;
             font-size: 12px;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
         }
 
         .byok-pill {
             font-weight: 700;
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
             background: rgba(250, 204, 21, 0.12);
             padding: 3px 10px;
             border-radius: 999px;
@@ -502,7 +502,7 @@ export class ExamSolverView extends LitElement {
         }
 
         .byok-link {
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
@@ -513,7 +513,7 @@ export class ExamSolverView extends LitElement {
         }
 
         .byok-link:hover {
-            color: #ffffff;
+            color: var(--fg-primary, #ffffff);
         }
 
         .m3-error-banner {
@@ -528,7 +528,7 @@ export class ExamSolverView extends LitElement {
 
         .action-btn-secondary {
             background: var(--bg-hover-solid, #242531);
-            color: #f3f4f6;
+            color: var(--fg-primary, #f3f4f6);
             font-weight: 600;
             font-size: 12px;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -545,13 +545,13 @@ export class ExamSolverView extends LitElement {
         .action-btn-secondary:hover {
             background: rgba(250, 204, 21, 0.15);
             border-color: rgba(250, 204, 21, 0.3);
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
         }
 
         .icon-btn {
             background: transparent;
             border: none;
-            color: #9ca3af;
+            color: var(--fg-secondary, #9ca3af);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -562,7 +562,7 @@ export class ExamSolverView extends LitElement {
         }
 
         .icon-btn:hover {
-            color: #f3f4f6;
+            color: var(--fg-primary, #f3f4f6);
             background: rgba(255, 255, 255, 0.08);
         }
     `;
@@ -844,7 +844,7 @@ export class ExamSolverView extends LitElement {
                                       `
                                     : html`
                                           <div class="result-meta">
-                                              <span class="result-type-tag" style="color: #9ca3af;">Solver Result</span>
+                                              <span class="result-type-tag" style="color: var(--fg-secondary, #9ca3af);">Solver Result</span>
                                               <span class="result-timestamp">No question solved yet</span>
                                           </div>
                                       `

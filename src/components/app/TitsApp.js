@@ -111,7 +111,7 @@ export class TitsApp extends LitElement {
             border: none;
             border-radius: 6px;
             background: transparent;
-            color: #94a3b8;
+            color: var(--fg-secondary, #94a3b8);
             cursor: pointer;
             padding: 0;
             transition:
@@ -121,11 +121,11 @@ export class TitsApp extends LitElement {
 
         .sidebar-toggle:hover {
             background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
+            color: var(--fg-primary, #ffffff);
         }
 
         .sidebar-toggle.active {
-            color: #ffffff;
+            color: var(--fg-primary, #ffffff);
         }
 
         .sidebar {
@@ -189,7 +189,7 @@ export class TitsApp extends LitElement {
             border-radius: 999px;
             border: 1px solid transparent;
             background: transparent;
-            color: #94a3b8;
+            color: var(--fg-secondary, #94a3b8);
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
@@ -231,7 +231,7 @@ export class TitsApp extends LitElement {
             padding: 0 14px;
             margin: 1px 6px;
             border-radius: 999px;
-            color: #94a3b8;
+            color: var(--fg-secondary, #94a3b8);
             font-size: 13px;
             font-weight: 500;
             cursor: pointer;
@@ -244,13 +244,13 @@ export class TitsApp extends LitElement {
         }
 
         .nav-item:hover {
-            color: #f8fafc;
+            color: var(--fg-primary, #f8fafc);
             background: rgba(255, 255, 255, 0.05);
         }
 
         .nav-item.active {
             background: rgba(250, 204, 21, 0.14);
-            color: #fef08a;
+            color: var(--fg-accent, #fef08a);
             border-color: rgba(250, 204, 21, 0.28);
             font-weight: 700;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
@@ -258,7 +258,7 @@ export class TitsApp extends LitElement {
 
         .nav-item.active svg {
             stroke: #facc15;
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
         }
 
         .nav-icon {
@@ -292,7 +292,7 @@ export class TitsApp extends LitElement {
             padding: 2px 8px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.07);
-            color: #94a3b8;
+            color: var(--fg-secondary, #94a3b8);
             letter-spacing: 0.4px;
             flex-shrink: 0;
             white-space: nowrap;
@@ -301,7 +301,7 @@ export class TitsApp extends LitElement {
 
         .nav-item.active .nav-badge {
             background: rgba(250, 204, 21, 0.22);
-            color: #facc15;
+            color: var(--fg-accent, #facc15);
             border-color: rgba(250, 204, 21, 0.35);
         }
 
@@ -1178,8 +1178,8 @@ export class TitsApp extends LitElement {
                             T
                         </div>
                         <div style="display:flex;flex-direction:column;gap:1px;min-width:0;">
-                            <h1 style="font-size:15px;font-weight:800;letter-spacing:0.5px;color:#ffffff;line-height:1.1;">TITS</h1>
-                            <div style="font-size:9.5px;color:#94a3b8;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <h1 style="font-size:15px;font-weight:800;letter-spacing:0.5px;color: var(--fg-primary, #ffffff);line-height:1.1;">TITS</h1>
+                            <div style="font-size:9.5px;color: var(--fg-secondary, #94a3b8);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                                 Everyone needs TITS
                             </div>
                         </div>

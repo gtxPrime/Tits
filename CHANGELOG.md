@@ -4,6 +4,19 @@ All notable changes to **TITS (Test Intelligence & Tutoring System)** will be do
 
 ---
 
+## [v1.2.1] - 2026-12-19
+
+### 🐛 Fixes
+- **Text follows the window color.** With a light Custom Window Color (for example white) the text stayed white and was unreadable. Text, secondary text, accent text and borders now switch to dark on light colors and stay light on dark colors, chosen by contrast. This applies across the app: sidebar, Settings, Exam Solver, Teleprompter, live interview answers, Ask AI chat (including code blocks) and the other screens.
+- Fixed-color text in the sidebar, Settings and Exam Solver now uses the theme's text colors, so it changes with the window color. The default look without a custom color is unchanged.
+- Code blocks in Ask AI and the selected mode cards in Settings now take their shade from the window color instead of a fixed dark grey.
+
+### ✨ Changes
+- Added two light presets (soft white and cream) to the Custom Window Color panel.
+- Removed the "light colors are hard to read" warning, which no longer applies.
+
+---
+
 ## [v1.2.0] - 2026-12-19
 
 ### 🎨 Custom Window Color
@@ -19,7 +32,6 @@ All notable changes to **TITS (Test Intelligence & Tutoring System)** will be do
 - Set the color with **Hue**, **Saturation** and **Darkness** sliders (each track previews the colors it will give), a **hex code** box (`#rrggbb` or `#rgb`, invalid input is ignored and shown in red), the system color picker behind the swatch, or 8 dark presets.
 - The sidebar, cards, inputs and hover states are shaded automatically from the one color you pick.
 - Applies live, is saved as `customBackgroundColor` in the local preferences, stays when you switch themes and survives restarts. Turning it off (or **Restore defaults**) goes back to the theme's background.
-- A warning appears for very light colors, since most text in the app is white.
 
 ---
 

@@ -1002,6 +1002,76 @@ const theme = {
         };
     },
 
+    // WCAG relative luminance (0 = black, 1 = white).
+    luminance({ r, g, b }) {
+        const ch = v => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+    },
+
+    // True when dark text reads better than white text on this color.
+    prefersDarkText(rgb) {
+        const L = this.luminance(rgb);
+        // Contrast vs near-black (#111, L≈0.0056) against contrast vs white (L=1).
+        return (L + 0.05) / 0.0556 > 1.05 / (L + 0.05);
+    },
+
+    // Text colors that follow the window color. Without a custom color the theme's own text
+    // colors apply and the --fg-* overrides are removed so components keep their stock colors.
+    applyForeground(baseRgb) {
+        const root = document.documentElement;
+        const colors = this.get(this.current);
+        const fgVars = ['--fg-primary', '--fg-secondary', '--fg-muted', '--fg-accent', '--fg-border'];
+
+        let palette = {
+            text: colors.text,
+            textSecondary: colors.textSecondary,
+            textMuted: colors.textMuted,
+            border: colors.border,
+            accent: colors.btnPrimaryBg,
+        };
+
+        if (this.customBackground) {
+            if (this.prefersDarkText(baseRgb)) {
+                palette = {
+                    text: '#111318',
+                    textSecondary: '#3a3f4b',
+                    textMuted: '#5b6170',
+                    border: 'rgba(0, 0, 0, 0.14)',
+                    accent: '#8a5a00',
+                };
+            } else if (!this.prefersDarkText(this.hexToRgb(colors.text))) {
+                // Dark window but the theme has dark text (a light theme): switch to light text.
+                palette = {
+                    text: '#f3f4f6',
+                    textSecondary: '#a3aab8',
+                    textMuted: '#7b8394',
+                    border: 'rgba(255, 255, 255, 0.10)',
+                    accent: '#facc15',
+                };
+            }
+            root.style.setProperty('--fg-primary', palette.text);
+            root.style.setProperty('--fg-secondary', palette.textSecondary);
+            root.style.setProperty('--fg-muted', palette.textMuted);
+            root.style.setProperty('--fg-accent', palette.accent);
+            root.style.setProperty('--fg-border', palette.border);
+        } else {
+            fgVars.forEach(name => root.style.removeProperty(name));
+        }
+
+        root.style.setProperty('--text-primary', palette.text);
+        root.style.setProperty('--text-secondary', palette.textSecondary);
+        root.style.setProperty('--text-muted', palette.textMuted);
+        root.style.setProperty('--text-color', palette.text);
+        root.style.setProperty('--placeholder-color', palette.textMuted);
+        root.style.setProperty('--border', palette.border);
+        root.style.setProperty('--border-color', palette.border);
+        root.style.setProperty('--scrollbar-thumb', palette.border);
+        root.style.setProperty('--scrollbar-thumb-hover', palette.textMuted);
+    },
+
     applyBackgrounds(backgroundColor, alpha = 0.8) {
         const root = document.documentElement;
         const baseRgb = this.hexToRgb(backgroundColor);
@@ -1038,6 +1108,8 @@ const theme = {
             if (isLight && !this.customBackground) root.style.removeProperty(name);
             else root.style.setProperty(name, `rgb(${c.r}, ${c.g}, ${c.b})`);
         }
+
+        this.applyForeground(baseRgb);
 
         // Legacy aliases
         root.style.setProperty('--header-background', bgBase);

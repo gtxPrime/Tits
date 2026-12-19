@@ -13,7 +13,7 @@ export class CustomizeView extends LitElement {
                 overflow-y: auto;
                 overflow-x: hidden;
                 background: var(--bg-app-solid, #0d0e13);
-                color: #f3f4f6;
+                color: var(--fg-primary, #f3f4f6);
                 scrollbar-gutter: stable;
             }
 
@@ -71,19 +71,19 @@ export class CustomizeView extends LitElement {
                 gap: 10px;
                 font-size: 15px;
                 font-weight: 700;
-                color: #f9fafb;
+                color: var(--fg-primary, #f9fafb);
                 letter-spacing: -0.01em;
             }
 
             .surface-icon {
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 display: flex;
                 align-items: center;
             }
 
             .surface-subtitle {
                 font-size: 12px;
-                color: #9ca3af;
+                color: var(--fg-secondary, #9ca3af);
                 line-height: 1.5;
             }
 
@@ -93,7 +93,7 @@ export class CustomizeView extends LitElement {
                 gap: 6px;
                 font-size: 11px;
                 font-weight: 700;
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 padding: 4px 12px;
                 border-radius: 999px;
                 background: rgba(250, 204, 21, 0.1);
@@ -135,13 +135,13 @@ export class CustomizeView extends LitElement {
                 gap: 8px;
                 font-weight: 700;
                 font-size: 13px;
-                color: #f9fafb;
+                color: var(--fg-primary, #f9fafb);
             }
 
             .key-link {
                 font-size: 11px;
                 font-weight: 600;
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 text-decoration: none;
                 cursor: pointer;
                 display: inline-flex;
@@ -156,7 +156,7 @@ export class CustomizeView extends LitElement {
 
             .key-link:hover {
                 background: rgba(250, 204, 21, 0.2);
-                color: #ffffff;
+                color: var(--fg-primary, #ffffff);
             }
 
             .key-input-row {
@@ -174,7 +174,7 @@ export class CustomizeView extends LitElement {
                 border: 1px solid rgba(255, 255, 255, 0.08);
                 border-radius: 12px;
                 padding: 10px 14px;
-                color: #f3f4f6;
+                color: var(--fg-primary, #f3f4f6);
             }
 
             .key-input:focus {
@@ -189,7 +189,7 @@ export class CustomizeView extends LitElement {
                 border-radius: 12px;
                 padding: 10px 12px;
                 cursor: pointer;
-                color: #9ca3af;
+                color: var(--fg-secondary, #9ca3af);
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -198,7 +198,7 @@ export class CustomizeView extends LitElement {
 
             .icon-btn:hover {
                 background: rgba(250, 204, 21, 0.15);
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 border-color: rgba(250, 204, 21, 0.3);
             }
 
@@ -224,7 +224,7 @@ export class CustomizeView extends LitElement {
 
             .action-btn-secondary {
                 background: var(--bg-hover-solid, #242531);
-                color: #f3f4f6;
+                color: var(--fg-primary, #f3f4f6);
                 font-weight: 600;
                 font-size: 12px;
                 border: 1px solid rgba(255, 255, 255, 0.08);
@@ -241,12 +241,12 @@ export class CustomizeView extends LitElement {
             .action-btn-secondary:hover {
                 background: rgba(250, 204, 21, 0.12);
                 border-color: rgba(250, 204, 21, 0.3);
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
             }
 
             .key-hint {
                 font-size: 11px;
-                color: #9ca3af;
+                color: var(--fg-secondary, #9ca3af);
                 line-height: 1.4;
             }
 
@@ -287,13 +287,13 @@ export class CustomizeView extends LitElement {
 
             .mode-card-btn.active-test {
                 border-color: rgba(250, 204, 21, 0.4);
-                background: #23231e;
+                background: color-mix(in srgb, #facc15 7%, var(--bg-elevated-solid, #171821));
                 box-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
             }
 
             .mode-card-btn.active-interview {
                 border-color: rgba(192, 132, 252, 0.4);
-                background: #221e28;
+                background: color-mix(in srgb, #c084fc 7%, var(--bg-elevated-solid, #171821));
                 box-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
             }
 
@@ -311,7 +311,7 @@ export class CustomizeView extends LitElement {
 
             .mode-card-desc {
                 font-size: 11px;
-                color: #9ca3af;
+                color: var(--fg-secondary, #9ca3af);
                 line-height: 1.4;
             }
 
@@ -333,13 +333,13 @@ export class CustomizeView extends LitElement {
             }
 
             .toggle-icon {
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 display: flex;
                 align-items: center;
             }
 
             .toggle-label {
-                color: #f3f4f6;
+                color: var(--fg-primary, #f3f4f6);
                 font-size: 13px;
                 font-weight: 500;
                 cursor: pointer;
@@ -396,7 +396,7 @@ export class CustomizeView extends LitElement {
                 font-family: var(--font-mono);
                 font-size: 12px;
                 font-weight: 600;
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 background: rgba(250, 204, 21, 0.1);
                 border: 1px solid rgba(250, 204, 21, 0.25);
                 border-radius: 999px;
@@ -521,11 +521,6 @@ export class CustomizeView extends LitElement {
                 border: 1px solid rgba(255, 255, 255, 0.12);
             }
 
-            .bg-hint {
-                font-size: 11px;
-                color: #fbbf24;
-            }
-
             .keybind-row {
                 display: flex;
                 align-items: center;
@@ -539,7 +534,7 @@ export class CustomizeView extends LitElement {
             }
 
             .keybind-name {
-                color: #d1d5db;
+                color: var(--fg-secondary, #d1d5db);
                 font-size: 13px;
                 font-weight: 500;
             }
@@ -550,7 +545,7 @@ export class CustomizeView extends LitElement {
                 font-family: var(--font-mono);
                 font-size: 12px;
                 font-weight: 600;
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 background: var(--bg-surface-solid, #14151c);
                 border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 10px;
@@ -591,10 +586,10 @@ export class CustomizeView extends LitElement {
             .path-code {
                 font-family: var(--font-mono);
                 font-size: 11px;
-                background: rgba(0, 0, 0, 0.3);
+                background: color-mix(in srgb, var(--fg-primary, #000000) 12%, transparent);
                 padding: 2px 6px;
                 border-radius: 6px;
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
             }
 
             /* Model Usage and Comparison Styles */
@@ -624,7 +619,7 @@ export class CustomizeView extends LitElement {
                 gap: 8px;
                 font-weight: 700;
                 font-size: 14px;
-                color: #ffffff;
+                color: var(--fg-primary, #ffffff);
             }
 
             .usage-badge {
@@ -635,7 +630,7 @@ export class CustomizeView extends LitElement {
                 text-transform: uppercase;
                 letter-spacing: 0.04em;
                 background: rgba(250, 204, 21, 0.15);
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 border: 1px solid rgba(250, 204, 21, 0.35);
             }
 
@@ -659,14 +654,14 @@ export class CustomizeView extends LitElement {
                 font-size: 10px;
                 text-transform: uppercase;
                 letter-spacing: 0.05em;
-                color: #9ca3af;
+                color: var(--fg-secondary, #9ca3af);
                 font-weight: 600;
             }
 
             .stat-value {
                 font-size: 15px;
                 font-weight: 800;
-                color: #f9fafb;
+                color: var(--fg-primary, #f9fafb);
                 display: flex;
                 align-items: baseline;
                 gap: 4px;
@@ -718,12 +713,12 @@ export class CustomizeView extends LitElement {
                 padding-top: 10px;
                 border-top: 1px solid rgba(255, 255, 255, 0.06);
                 font-size: 12px;
-                color: #d1d5db;
+                color: var(--fg-secondary, #d1d5db);
                 line-height: 1.5;
             }
 
             .intel-highlight {
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 font-weight: 600;
             }
 
@@ -733,7 +728,7 @@ export class CustomizeView extends LitElement {
                 gap: 16px;
                 flex-wrap: wrap;
                 font-size: 11px;
-                color: #9ca3af;
+                color: var(--fg-secondary, #9ca3af);
             }
 
             .rating-pill {
@@ -749,7 +744,7 @@ export class CustomizeView extends LitElement {
             .comparison-toggle-btn {
                 background: transparent;
                 border: 1px dashed rgba(250, 204, 21, 0.35);
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 border-radius: 12px;
                 padding: 8px 16px;
                 font-size: 12px;
@@ -788,7 +783,7 @@ export class CustomizeView extends LitElement {
                 text-align: left;
                 padding: 8px 10px;
                 background: rgba(255, 255, 255, 0.03);
-                color: #9ca3af;
+                color: var(--fg-secondary, #9ca3af);
                 font-weight: 600;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             }
@@ -805,7 +800,7 @@ export class CustomizeView extends LitElement {
 
             .matrix-select-btn {
                 background: var(--bg-hover-solid, #252636);
-                color: #f3f4f6;
+                color: var(--fg-primary, #f3f4f6);
                 border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 6px;
                 padding: 4px 10px;
@@ -823,7 +818,7 @@ export class CustomizeView extends LitElement {
             .matrix-select-btn.current {
                 background: rgba(250, 204, 21, 0.2);
                 border-color: #facc15;
-                color: #facc15;
+                color: var(--fg-accent, #facc15);
                 cursor: default;
             }
         `,
@@ -1281,7 +1276,7 @@ export class CustomizeView extends LitElement {
         const h = this.bgHue;
         const sat = this.bgSaturation;
         const l = 100 - this.bgDarkness;
-        const presets = ['#08090d', '#0b1d33', '#0f2a1f', '#2a0f1c', '#1f1033', '#2b2410', '#14181f', '#1e1e1e'];
+        const presets = ['#08090d', '#0b1d33', '#0f2a1f', '#2a0f1c', '#1f1033', '#2b2410', '#14181f', '#1e1e1e', '#f4f4f5', '#f3ead2'];
         return html`
             <div class="toggle-row" @click=${this.toggleCustomBackground}>
                 <span class="toggle-label">Custom Window Color</span>
@@ -1372,13 +1367,6 @@ export class CustomizeView extends LitElement {
                                       @input=${e => this.handleBgHslInput('bgDarkness', e)}
                                   />
                               </div>
-                              ${
-                                  l > 60
-                                      ? html`<div class="bg-hint">
-                                            Light colors can make the theme's text hard to read — pick the Light theme or raise Darkness.
-                                        </div>`
-                                      : ''
-                              }
                           </div>
                       `
                     : ''
@@ -1876,7 +1864,7 @@ export class CustomizeView extends LitElement {
                         class="mode-card-btn ${this.appMode === 'test' ? 'active-test' : ''}"
                         @click=${() => this.handleAppModeChange('test')}
                     >
-                        <div class="mode-card-title" style="color: ${this.appMode === 'test' ? '#facc15' : '#f9fafb'};">
+                        <div class="mode-card-title" style="color: ${this.appMode === 'test' ? 'var(--fg-accent, #facc15)' : 'var(--fg-primary, #f9fafb)'};">
                             ${icons.zap(15)}
                             <span>Test Mode (Exam Solver)</span>
                         </div>
@@ -1888,7 +1876,7 @@ export class CustomizeView extends LitElement {
                         class="mode-card-btn ${this.appMode === 'interview' ? 'active-interview' : ''}"
                         @click=${() => this.handleAppModeChange('interview')}
                     >
-                        <div class="mode-card-title" style="color: ${this.appMode === 'interview' ? '#c084fc' : '#f9fafb'};">
+                        <div class="mode-card-title" style="color: ${this.appMode === 'interview' ? '#c084fc' : 'var(--fg-primary, #f9fafb)'};">
                             ${icons.mic(15)}
                             <span>Interview Mode (Teleprompter)</span>
                         </div>
@@ -1919,7 +1907,7 @@ export class CustomizeView extends LitElement {
                     <div class="key-card">
                         <div class="key-card-header">
                             <div class="key-title">
-                                <span style="color:#facc15;">${icons.sparkles(16)}</span>
+                                <span style="color: var(--fg-accent, #facc15);">${icons.sparkles(16)}</span>
                                 <span>Google Gemini API Key</span>
                                 <span class="badge-gold" style="font-size:10px;padding:2px 8px;">Recommended</span>
                             </div>
@@ -1960,7 +1948,7 @@ export class CustomizeView extends LitElement {
                     <div class="key-card">
                         <div class="key-card-header">
                             <div class="key-title">
-                                <span style="color:#facc15;">${icons.zap(16)}</span>
+                                <span style="color: var(--fg-accent, #facc15);">${icons.zap(16)}</span>
                                 <span>Groq API Key</span>
                                 <span class="badge-gold" style="font-size:10px;padding:2px 8px;">High Speed</span>
                             </div>
@@ -2054,9 +2042,9 @@ export class CustomizeView extends LitElement {
             <div class="model-usage-card">
                 <div class="usage-header">
                     <div class="usage-model-title">
-                        <span style="color:#facc15;display:flex;">${icons.sparkles ? icons.sparkles(16) : ''}</span>
+                        <span style="color: var(--fg-accent, #facc15);display:flex;">${icons.sparkles ? icons.sparkles(16) : ''}</span>
                         <span>${meta.name || usage.model}</span>
-                        <span style="font-size:11px;color:#9ca3af;font-weight:400;">(${meta.provider})</span>
+                        <span style="font-size:11px;color: var(--fg-secondary, #9ca3af);font-weight:400;">(${meta.provider})</span>
                     </div>
                     <span class="usage-badge">${meta.badge || 'Active Model'}</span>
                 </div>
@@ -2066,7 +2054,7 @@ export class CustomizeView extends LitElement {
                         <span class="stat-label">Used Today</span>
                         <span class="stat-value">
                             ${usage.usedToday}
-                            <span style="font-size:11px;color:#9ca3af;font-weight:500;">/ ${usage.dailyLimit}</span>
+                            <span style="font-size:11px;color: var(--fg-secondary, #9ca3af);font-weight:500;">/ ${usage.dailyLimit}</span>
                         </span>
                     </div>
 
@@ -2074,7 +2062,7 @@ export class CustomizeView extends LitElement {
                         <span class="stat-label">Left Today (Calculated)</span>
                         <span class="stat-value ${statusClass}">
                             ${usage.remaining}
-                            <span style="font-size:11px;color:#9ca3af;font-weight:500;">left (${usage.percentRemaining}%)</span>
+                            <span style="font-size:11px;color: var(--fg-secondary, #9ca3af);font-weight:500;">left (${usage.percentRemaining}%)</span>
                         </span>
                     </div>
 
@@ -2087,13 +2075,13 @@ export class CustomizeView extends LitElement {
                         <span class="stat-label">Reasoning Quality</span>
                         <span class="stat-value" style="font-size:13px;color:#c084fc;">
                             ${'★'.repeat(Math.floor(meta.reasoningRating || 4))}
-                            <span style="font-size:11px;color:#9ca3af;font-weight:500;">(${meta.reasoningRating || 4}/5)</span>
+                            <span style="font-size:11px;color: var(--fg-secondary, #9ca3af);font-weight:500;">(${meta.reasoningRating || 4}/5)</span>
                         </span>
                     </div>
                 </div>
 
                 <div style="display:flex;flex-direction:column;gap:6px;">
-                    <div style="display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;">
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color: var(--fg-secondary, #9ca3af);">
                         <span>Daily Free Quota Usage</span>
                         <span>${usage.percentUsed}% used • ${usage.remaining} requests remaining</span>
                     </div>
@@ -2228,21 +2216,21 @@ export class CustomizeView extends LitElement {
                             return html`
                                 <tr class="${isCurrent ? 'active-model-row' : ''}">
                                     <td>
-                                        <div style="font-weight:700;color:${isCurrent ? '#facc15' : '#f9fafb'};">${m.name}</div>
-                                        <div style="font-size:10px;color:#9ca3af;">${m.provider}</div>
+                                        <div style="font-weight:700;color:${isCurrent ? 'var(--fg-accent, #facc15)' : 'var(--fg-primary, #f9fafb)'};">${m.name}</div>
+                                        <div style="font-size:10px;color: var(--fg-secondary, #9ca3af);">${m.provider}</div>
                                     </td>
                                     <td>
                                         <div style="color:#38bdf8;font-weight:600;">${m.speed}</div>
-                                        <div style="font-size:9px;color:#9ca3af;">${m.speedRank}</div>
+                                        <div style="font-size:9px;color: var(--fg-secondary, #9ca3af);">${m.speedRank}</div>
                                     </td>
                                     <td>
                                         <div style="color:#c084fc;font-weight:600;">${m.reasoning}</div>
-                                        <div style="font-size:10px;color:#facc15;">${m.verdict}</div>
+                                        <div style="font-size:10px;color: var(--fg-accent, #facc15);">${m.verdict}</div>
                                     </td>
                                     <td>
                                         <div style="font-weight:700;color:#10b981;">${m.dailyQuota}</div>
                                     </td>
-                                    <td style="max-width:260px;font-size:11px;color:#d1d5db;line-height:1.4;">${m.bestFor}</td>
+                                    <td style="max-width:260px;font-size:11px;color: var(--fg-secondary, #d1d5db);line-height:1.4;">${m.bestFor}</td>
                                     <td>
                                         <button
                                             class="matrix-select-btn ${isCurrent ? 'current' : ''}"
@@ -2369,7 +2357,7 @@ export class CustomizeView extends LitElement {
                     }
                 </div>
 
-                <div style="margin-top:10px;font-size:12px;font-weight:700;color:#9ca3af;letter-spacing:0.8px;text-transform:uppercase;">
+                <div style="margin-top:10px;font-size:12px;font-weight:700;color: var(--fg-secondary, #9ca3af);letter-spacing:0.8px;text-transform:uppercase;">
                     Output Channels & Stealth Signals
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -2827,7 +2815,7 @@ export class CustomizeView extends LitElement {
                                 </button>
                             </div>
                         `)}
-                        <div style="font-size:11px;color:#6b7280;line-height:1.5;padding:10px 14px;background:rgba(139,92,246,0.06);border-radius:10px;border:1px solid rgba(139,92,246,0.15);">
+                        <div style="font-size:11px;color: var(--fg-muted, #6b7280);line-height:1.5;padding:10px 14px;background:rgba(139,92,246,0.06);border-radius:10px;border:1px solid rgba(139,92,246,0.15);">
                             📋 Copy the URL above &rarr; open the TITS extension in your browser &rarr; paste into the Remote tab &rarr; type your text &rarr; Send.
                         </div>
                     </div>
@@ -2906,21 +2894,21 @@ export class CustomizeView extends LitElement {
                     <button
                         class="test-channel-btn"
                         @click=${this.copyLogsToClipboard}
-                        style="background:rgba(255,255,255,0.07); color:#f3f4f6; border:1px solid rgba(255,255,255,0.15); border-radius:999px; padding:10px 18px; cursor:pointer;"
+                        style="background:rgba(255,255,255,0.07); color: var(--fg-primary, #f3f4f6); border:1px solid rgba(255,255,255,0.15); border-radius:999px; padding:10px 18px; cursor:pointer;"
                     >
                         Copy Logs to Clipboard
                     </button>
                     <button
                         class="test-channel-btn"
                         @click=${this.openLogInFolder}
-                        style="background:rgba(255,255,255,0.07); color:#f3f4f6; border:1px solid rgba(255,255,255,0.15); border-radius:999px; padding:10px 18px; cursor:pointer;"
+                        style="background:rgba(255,255,255,0.07); color: var(--fg-primary, #f3f4f6); border:1px solid rgba(255,255,255,0.15); border-radius:999px; padding:10px 18px; cursor:pointer;"
                     >
                         Show in Folder
                     </button>
                     <button
                         class="test-channel-btn"
                         @click=${this.toggleLogsPreview}
-                        style="background:rgba(255,255,255,0.07); color:#f3f4f6; border:1px solid rgba(255,255,255,0.15); border-radius:999px; padding:10px 18px; cursor:pointer;"
+                        style="background:rgba(255,255,255,0.07); color: var(--fg-primary, #f3f4f6); border:1px solid rgba(255,255,255,0.15); border-radius:999px; padding:10px 18px; cursor:pointer;"
                     >
                         ${this.showLogsPreview ? 'Hide Log Preview' : 'View Live Log'}
                     </button>
@@ -2941,7 +2929,7 @@ export class CustomizeView extends LitElement {
                     this.showLogsPreview
                         ? html`
                               <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
-                                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#9ca3af;">
+                                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color: var(--fg-secondary, #9ca3af);">
                                       <span>Log File: <code class="path-code">${this.logsPath || 'logs.txt'}</code></span>
                                       <span @click=${this.loadLogs} style="cursor:pointer; color:#38bdf8; text-decoration:underline;">Refresh</span>
                                   </div>
@@ -2991,8 +2979,8 @@ export class CustomizeView extends LitElement {
         return html`
             <div class="m3-container">
                 <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px;">
-                    <div style="font-size:22px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">Settings & Preferences</div>
-                    <div style="font-size:12px;color:#9ca3af;">
+                    <div style="font-size:22px;font-weight:800;color: var(--fg-primary, #ffffff);letter-spacing:-0.02em;">Settings & Preferences</div>
+                    <div style="font-size:12px;color: var(--fg-secondary, #9ca3af);">
                         Configure your BYOK AI keys, stealth output channels, hotkeys, and display parameters.
                     </div>
                 </div>

@@ -57,10 +57,18 @@
 
 ---
 
-## <a id="-whats-new"></a><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="star" /><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="star" /> What's New in v1.2.0
+## <a id="-whats-new"></a><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23ffffff#gh-dark-mode-only" height="20" align="center" alt="star" /><img src="https://api.iconify.design/fa6-solid/star.svg?color=%23121212#gh-light-mode-only" height="20" align="center" alt="star" /> What's New in v1.2.1
+
+- **Text follows your window color:** pick a light window color (even pure white) and the text, accents and borders switch to dark automatically; dark colors keep light text. This covers every screen, including live interview answers, Ask AI chat and code blocks.
+- **Two light presets** (soft white and cream) were added to the Custom Window Color panel.
+
+<details>
+<summary>Earlier in v1.2.0</summary>
 
 - **Custom window color:** pick any background color for the app in **Settings → Appearance & UI Tuning** with Hue, Saturation and Darkness sliders, a hex code box, the system color picker or one of 8 dark presets. It applies live and is saved.
 - **Themes now recolor the whole window:** the sidebar, cards and inputs follow the selected theme instead of staying fixed grey.
+
+</details>
 
 <details>
 <summary>Earlier in v1.1.0</summary>
@@ -170,7 +178,7 @@ SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
 - **Themes:** Dark, Light, Midnight Blue, Sepia, Catppuccin Mocha, Gruvbox Dark, Rosé Pine, Solarized Dark and Tokyo Night.
 - **Custom Window Color:** in **Settings → Appearance & UI Tuning**, turn on _Custom Window Color_ and set the color with **Hue**, **Saturation** and **Darkness** sliders, type a **hex code** (`#1e1e2e` or `#123`), click the swatch for the system color picker, or pick a preset. Sidebar, cards and inputs are shaded from that one color automatically.
 - **Live and saved:** changes show instantly, stay when you switch themes, and are stored as `customBackgroundColor` in your local preferences. Turn the switch off to go back to the theme's own background.
-- **Tip:** very light colors make the white text hard to read; the panel warns you when you pick one.
+- **Readable on any color:** text, accents and borders switch between dark and light automatically depending on how bright your color is, so light and white windows work too.
 
 ---
 

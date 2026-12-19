@@ -74,7 +74,7 @@ export class ChatView extends LitElement {
             padding: 0 14px;
             border-radius: 8px;
             border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
+            background: color-mix(in srgb, var(--text-primary, #ffffff) 4%, transparent);
             color: var(--text-primary);
             font-size: 13px;
             font-weight: 600;
@@ -82,7 +82,7 @@ export class ChatView extends LitElement {
             -webkit-app-region: no-drag;
         }
         .btn:hover:not(:disabled) {
-            background: rgba(255, 255, 255, 0.09);
+            background: color-mix(in srgb, var(--text-primary, #ffffff) 9%, transparent);
         }
         .btn:disabled {
             opacity: 0.45;
@@ -125,7 +125,7 @@ export class ChatView extends LitElement {
         }
         .thread-list::-webkit-scrollbar-thumb,
         .log::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.12);
+            background: color-mix(in srgb, var(--text-primary, #ffffff) 12%, transparent);
             border-radius: 999px;
         }
         .thread {
@@ -143,7 +143,7 @@ export class ChatView extends LitElement {
             cursor: pointer;
         }
         .thread:hover {
-            background: rgba(255, 255, 255, 0.04);
+            background: color-mix(in srgb, var(--text-primary, #ffffff) 4%, transparent);
             color: var(--text-primary);
         }
         .thread.active {
@@ -252,7 +252,7 @@ export class ChatView extends LitElement {
         }
         .msg.model {
             align-self: flex-start;
-            background: rgba(255, 255, 255, 0.035);
+            background: color-mix(in srgb, var(--text-primary, #ffffff) 3.5%, transparent);
             border: 1px solid var(--border);
         }
         .msg.model > :first-child {
@@ -262,7 +262,8 @@ export class ChatView extends LitElement {
             margin-bottom: 0;
         }
         .msg pre {
-            background: rgba(0, 0, 0, 0.35);
+            background: color-mix(in srgb, var(--text-primary, #ffffff) 5%, transparent);
+            border: 1px solid var(--border);
             padding: 10px 12px;
             border-radius: 8px;
             overflow-x: auto;
@@ -325,7 +326,7 @@ export class ChatView extends LitElement {
             padding: 11px 14px;
             border-radius: 10px;
             border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.03);
+            background: color-mix(in srgb, var(--text-primary, #ffffff) 3%, transparent);
             color: var(--text-primary);
             font-size: 14px;
             line-height: 1.4;

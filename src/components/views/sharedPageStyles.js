@@ -252,7 +252,7 @@ export const unifiedPageStyles = css`
         align-items: center;
         border-radius: 6px;
         background: rgba(250, 204, 21, 0.12);
-        color: #facc15;
+        color: var(--fg-accent, #facc15);
         border: 1px solid rgba(250, 204, 21, 0.25);
         padding: 2px 8px;
         font-size: var(--font-size-xs);
